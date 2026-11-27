@@ -6,17 +6,17 @@
 
 :root{
   /* PALETA — jasna, architektoniczna, chłodna */
-  --paper:#F2F1EE;          /* główne tło */
-  --paper-2:#E5E3DE;        /* sekcje alternatywne (chłodny jasny szary) */
-  --paper-3:#E5E3DE;        /* delikatne wypełnienia */
-  --ink:#1E1C1A;            /* tekst główny — chłodny grafit */
-  --ink-soft:#38332F;       /* nagłówki drugorzędne */
-  --muted:#88837B;          /* tekst poboczny */
-  --line:rgba(30,28,26,.12);/* hairline */
-  --accent:#836A42;         /* stonowany petrol-slate — jedyny akcent */
-  --accent-d:#67522F;
-  --accent-soft:rgba(131,106,66,.10);
-  --dark:#1E1C1A;           /* sekcje ciemne (stopka/CTA) */
+  --paper:#F4F6F8;          /* główne tło */
+  --paper-2:#E7EBEF;        /* sekcje alternatywne (chłodny jasny szary) */
+  --paper-3:#E7EBEF;        /* delikatne wypełnienia */
+  --ink:#15212E;            /* tekst główny — chłodny grafit */
+  --ink-soft:#243443;       /* nagłówki drugorzędne */
+  --muted:#6B7785;          /* tekst poboczny */
+  --line:rgba(21,33,46,.12);/* hairline */
+  --accent:#E8A317;         /* stonowany petrol-slate — jedyny akcent */
+  --accent-d:#C9870C;
+  --accent-soft:rgba(232,163,23,.10);
+  --dark:#15212E;           /* sekcje ciemne (stopka/CTA) */
 
   /* HOVER ZDJĘĆ — JEDEN standard dla całego silnika (decyzja K. 04.08.2026, artefakt z wariantami).
      AKTUALNE (K.+Szymon 09.08.2026, wybór z artefaktu 6 wariantów): zoom 1.05 przy 1.4s -
@@ -55,8 +55,8 @@
 
   --hairline:1px solid var(--line);
 
-  --font-display:'Spectral',serif;
-  --font-body:'Source Sans 3',sans-serif;
+  --font-display:'Space Grotesk','Inter',sans-serif;
+  --font-body:'DM Sans','Inter',sans-serif;
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -686,120 +686,302 @@ main{display:block}
   .g-badge .gb-ico{width:16px;height:16px}
 }
 
-/* === rodzina: rzemioslo === */
+/* === rodzina: fachowcy === */
 /* ============================================================
-   RODZINA: RZEMIOSŁO — stolarstwo, meble na wymiar, kamieniarstwo,
-   granit, parapety, wnętrza premium (skórki: wood, stone, lux, modern).
-
-   GENEZA (05.08.2026): ta rodzina była zmapowana w multipage.py (FAMILY),
-   ale NIE MIAŁA pliku wyglądu — a silnik dokleja go tylko, jeśli istnieje.
-   Skutek: meble, stolarka i kamieniarstwo dostawały NAJUBOŻSZY wariant
-   strony w całym silniku (goły base), podczas gdy „fachowcy" mieli 181 linii
-   wzbogacenia. Licznik próśb @claude (zmiany-raport.py) pokazał to jako
-   największe skupisko skarg: „zrób w stylu Murago", „to jest strasznie
-   monotonne i nudne", „przyłóż się", „proporcje się nie zgadzają, zbyt mały
-   tekst", „układ naprzemienny", „mało przestrzeni zapełnionej".
-
-   IDEA: rzemiosło sprzedaje się MATERIAŁEM i DETALEM, nie szybkością dojazdu.
-   Stąd: duże kadry, powietrze wokół treści, editorial zamiast kart z ramkami,
-   naprzemienny rytm sekcji. Zero nowych klas HTML — stylujemy to, co silnik
-   już generuje (split / gateways / gallery / hero-cine), więc plik jest
-   w 100% addytywny: nie dotyka innych rodzin i nie wymaga zmian w Pythonie.
-
-   ⚠️ NIE RUSZAĆ: paska haseł (.strip .k/.v — reguła K. z 04.08: 5 obok siebie,
-   wyśrodkowane) ani hoveru zdjęć (zoom 1.02 z base.css). Oba są ustalone.
+   RODZINA: FACHOWCY (hydraulik/elektryk/remont/brukarstwo/ogrodzenia)
+   Doklejane NA WIERZCH base.css. Dziedziczy paletę/fonty skórki (trade/elektryk).
+   Filozofia: telefon-bohater + zaufanie + „bezpłatna wycena". Spokój, nie krzyk.
+   (count-up i podwójny iframe mapy świadomie pominięte - krytyka blueprintu.)
    ============================================================ */
 
-/* --- HERO: więcej powietrza, mocniejszy kontrast wielkości ---------------
-   Agata/Mateusz wielokrotnie: „zbyt mały tekst", „mało przestrzeni".
-   Rzemiosło znosi duży, spokojny nagłówek — to nie jest strona awaryjna. */
-.hero-copy .lead{max-width:52ch;font-size:var(--text-lg);line-height:1.6}
-.hero-copy h1{letter-spacing:-.025em;line-height:1.02}
-.hero-copy .eyebrow{letter-spacing:.24em}
-.hero-actions{margin-top:var(--space-7)}
-
-/* --- SPLIT: rytm naprzemienny --------------------------------------------
-   Mateusz wprost: „Zakres usług ma mieć układ naprzemienny". Co druga sekcja
-   split odwraca kolumny — obraz raz z lewej, raz z prawej. Na wąskim ekranie
-   kolejność wraca do naturalnej (opis pod zdjęciem). */
-.split{gap:clamp(var(--space-6),5vw,var(--space-9));align-items:center}
-.split:nth-of-type(even) .split-art{order:2}
-.split:nth-of-type(even) .split-copy{order:1}
-.split-copy h2{margin-bottom:var(--space-4)}
-.split-copy p{max-width:56ch;line-height:1.7}
-.split-art img{border-radius:var(--r-md)}
-@media (max-width:860px){
-  .split:nth-of-type(even) .split-art,
-  .split:nth-of-type(even) .split-copy{order:initial}
+/* --- PROCES - oś „jak pracujemy" (podpis rodziny, czego nie ma w meblach) --- */
+.proces{background:var(--paper-2)}
+.proces-line{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-5);position:relative;margin:0;padding:0}
+.proces-line li{position:relative;padding-top:var(--space-7)}
+.proces-line li::before{content:"";position:absolute;top:14px;left:0;right:0;height:1px;background:var(--line)}
+.proces-line li:last-child::before{right:50%}
+.proces-line li:first-child::before{left:50%}
+.proces-line li::after{content:"";position:absolute;top:9px;left:calc(50% - 6px);width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--paper-2)}
+.proces-line .pno{font-family:var(--font-display);font-weight:800;font-size:1.5rem;color:var(--accent);letter-spacing:-.02em;display:block;margin-bottom:var(--space-3);text-align:center}
+.proces-line h3{font-size:1.1rem;margin-bottom:var(--space-2);text-align:center}
+.proces-line p{color:var(--muted);font-size:var(--text-sm);line-height:1.5;text-align:center;max-width:26ch;margin-inline:auto}
+@media(max-width:820px){
+  .proces-line{grid-template-columns:1fr;gap:0}
+  .proces-line li{padding:var(--space-5) 0 var(--space-5) var(--space-7)}
+  .proces-line li::before{left:5px;right:auto;top:0;bottom:0;width:1px;height:auto}
+  .proces-line li:first-child::before,.proces-line li:last-child::before{left:5px;right:auto}
+  .proces-line li::after{top:var(--space-6);left:0}
+  .proces-line .pno,.proces-line h3,.proces-line p{text-align:left;margin-inline:0}
 }
 
-/* --- GATEWAYS (kafle „Meble / Kuchnie / Szafy") --------------------------
-   ⚠️ NIE STYLUJEMY. Sprawdzone wzrokowo 05.08.2026: .gateway to NIE karta
-   tekstowa, tylko link-kafel ze zdjęciem (aspect-ratio 3/4, gradient, tytuł
-   w bezwzględnym pozycjonowaniu na dole). Próba zrobienia z nich „editorial"
-   (hairline + padding + przezroczyste tło) rozbiła komponent: kreski wisiały
-   w pustce nad zdjęciami. Base.css robi to dobrze - zostawiamy.
-   Jedyne, co dokładamy, to więcej powietrza między kaflami. */
-.gateways{gap:var(--space-5)}
+/* --- OBSZAR DZIAŁANIA - lokalność (chipy z REALNEGO miasta, bez drugiego iframe) --- */
+.obszar .head{text-align:center;margin-inline:auto}
+.obszar .head .eyebrow{justify-content:center}
+.obszar-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--space-3);margin:0;padding:0;max-width:60rem;margin-inline:auto}
+.obszar-list li{border:1px solid var(--line);border-radius:999px;padding:var(--space-2) var(--space-5);
+  font-size:var(--text-sm);font-weight:600;color:var(--ink-soft);transition:border-color .24s var(--ease),color .24s var(--ease)}
+.obszar-list li:hover{border-color:var(--accent);color:var(--accent)}
+.obszar-list li.is-home{background:var(--accent);border-color:var(--accent);color:#fff}
 
-/* --- GALERIA: materiał na pierwszym planie -------------------------------
-   Rzemiosło ocenia się z bliska, więc podnosimy rangę PODPISU (co to za
-   materiał, co za detal) i dajemy kadrom trochę oddechu.
-   ⚠️ CELOWO NIE ruszamy siatki galerii: silnik ma własny system proporcji
-   (.tile z t-third / t-two3 + masonry dla zdjęć pionowych — patrz reguła
-   „dopasuj proporcje"). Nadpisanie grid-template-columns rozjechałoby kadry. */
-.gallery{gap:clamp(var(--space-4),2vw,var(--space-6))}
-/* ⚠️ NIE ruszać koloru ani marginesu podpisu: w tym szkielecie .cap leży NA zdjęciu
-   (base.css: position:absolute + ciemny gradient + biały tekst). Nadpisanie go tuszem
-   robiło ciemny napis na jasnym kadrze — praktycznie niewidoczny; zgłosił to klient
-   (Stolmar, 25.08.2026). Rangę podpisu podnosimy krojem i światłem liter, nie kolorem. */
-.gallery .cap{font-family:var(--font-display);font-size:var(--text-sm);letter-spacing:.02em}
-
-/* --- SEKCJE: więcej światła ---------------------------------------------
-   Wspólny mianownik skarg „mało przestrzeni" / „monotonne": sekcje siedziały
-   zbyt ciasno, przez co wszystko zlewało się w jeden blok. */
-section{padding-block:clamp(var(--space-8),7vw,var(--space-10))}
-.head{max-width:64ch}
-.head h2{letter-spacing:-.02em;line-height:1.08}
-.head p{color:var(--muted);font-size:var(--text-lg);line-height:1.6;margin-top:var(--space-4)}
-.head .eyebrow{margin-bottom:var(--space-4)}
-
-/* --- CTA: bez krzyku ----------------------------------------------------- */
-/* ⚠️ Tło CTA jest tu JASNE, a base.css ustawia .cta{color:#fff} - bez podmiany
-   koloru tekst robi się biały na kremowym tle (kontrast 1.05, napis znika).
-   Wykryte na demie Meble Seweryn 08.08.2026 - dotyczyło całej rodziny rzemioslo. */
-.cta{background:var(--paper-2);color:var(--ink)}
-.cta h2{letter-spacing:-.02em;color:var(--ink)}
-.cta p{color:var(--muted)}
-.cta .eyebrow{color:var(--accent)}
-.cta .btn-light{background:var(--accent);color:#fff}
-.cta .btn-ghost,.cta .btn-ghost-cta{color:var(--ink);border-color:var(--line)}
-.cta-actions{margin-top:var(--space-6)}
-
-/* ⚠️ Pasek haseł pod hero (.strip > .item > .k/.v) NIE jest tu stylowany
-   świadomie - rządzi nim reguła z 04.08.2026 (5 haseł obok siebie,
-   wyśrodkowane, równa wysokość) zapisana w base.css. Nie dublować. */
-
-/* --- STICKY-RESERVE - dolny pasek mobile (audyt 09.08 TOP#2, decyzja K.: każda rodzina) --- */
-.sticky-reserve{display:none}
+/* --- STICKY-CALL - dolny pasek mobile (najważniejszy konwerter tej rodziny) --- */
+.sticky-call{display:none}
 @media(max-width:820px){
-  .sticky-reserve{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:90;
+  .sticky-call{display:grid;grid-template-columns:1fr 1fr;gap:1px;position:fixed;left:0;right:0;bottom:0;z-index:90;
     background:var(--line);box-shadow:0 -6px 20px -10px rgba(0,0,0,.4);padding-bottom:env(safe-area-inset-bottom,0px);transition:transform .25s ease,opacity .25s ease}
-  .sticky-reserve.schowany{transform:translateY(110%);opacity:0;pointer-events:none}
-  .sticky-reserve a{padding:15px 8px;text-align:center;font-weight:600;font-size:.95rem;letter-spacing:.01em}
-  .sr-book{flex:1;background:var(--accent);color:#fff}
-  .sr-call{width:60px;background:var(--paper);color:var(--ink);font-size:1.15rem;border-left:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+  .sticky-call.schowany{transform:translateY(110%);opacity:0;pointer-events:none}
+  .sticky-call a{padding:15px 8px;text-align:center;font-weight:700;font-size:.95rem;letter-spacing:.01em}
+  .sc-call{background:var(--accent);color:#fff}
+  .sc-quote{background:var(--paper);color:var(--ink)}
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 }
 
-/* === OPINIE (gated): realne cytaty z reconu ===
-   Dodane 10.08.2026 - te 4 rodziny NIE miały tego bloku, przez co sekcja opinii
-   renderowala sie jako goly tekst z domyslnym wcieciem <blockquote> (zglosil K.). */
+/* --- Blok „Awaria? Dzwoń” (opcjonalny, hydraulik/elektryk) --- */
+.awaria{background:var(--dark);color:#fff}
+.awaria .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-5);padding-block:var(--space-7)}
+.awaria h3{color:#fff;font-size:clamp(1.3rem,1rem + 1.2vw,1.8rem)}
+.awaria p{color:rgba(255,255,255,.72);margin-top:var(--space-2)}
+.awaria .btn-accent{white-space:nowrap}
+
+/* === CERTYFIKATY / CZYM PRACUJEMY (gated: renderuje sie tylko gdy brief poda certy/marki/gwarancja) - mocny lever dla dekarzy === */
+.auto-marki .marki-list{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(.8rem,2.5vw,1.6rem);list-style:none;margin:var(--space-7) 0 0;padding:0}
+.auto-marki .marki-list li{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.12em;font-weight:600;
+  font-size:clamp(.82rem,1.5vw,1rem);color:var(--ink-soft);padding:.5rem 1rem;border:1px solid var(--line);border-radius:var(--r-sm)}
+.marki-gwar{text-align:center;color:var(--muted);font-size:var(--text-sm);margin-top:var(--space-6)}
+
+/* ============================================================
+   FAZA 3 - OSOBNY UKŁAD FACHOWCY (research wf_e4ed63db + krytyka z policzonym WCAG). Doklejane na wierzch.
+   Tożsamość: ZAUFANIE + DUŻY TELEFON + DOWÓD. Dwublok hero (zdjęcie | lity panel), bezpośrednio, solidnie.
+   ============================================================ */
+
+/* --- P0 KONTRAST: bursztyn jako TEKST na jasnym = 2.0 FAIL (policzone). Naprawy (bursztyn->ciemny tekst / ink). --- */
+.btn-accent{color:#14171c}                                  /* bursztyn + ciemny tekst = 8.28 PASS */
+.sticky-call .sc-call{color:#14171c}                        /* sticky bursztyn + ciemny tekst */
+.obszar-list li.is-home{background:var(--ink);border-color:var(--ink);color:#fff}  /* było bursztyn+biel 2.17 -> ink+biel 16.29 */
+.proces-line .pno{color:var(--ink-soft)}                    /* numery procesu: było bursztyn 2.0 -> ink-soft (czytelne); kropka osi zostaje bursztyn (grafika) */
+
+/* --- Ikona telefonu (uzywana w hero hf-phone-num; nav styluje silnik NAV NOBU) --- */
+.ico-tel{vertical-align:-2px;margin-right:.3em}
+
+/* === HERO FACHOWCY — WARIANT A „PEŁNY EKRAN" (wybór K. 27.07.2026; zastąpił dwublok 46%/54%).
+   Powód zmiany: stary dwublok nie dobijał do końca ekranu (zostawał pusty pas nad promise-bar),
+   zdjęcie było ucięte w wąski pasek, a dowód (ocena/gwarancja) siedział dopiero niżej w trust-bar.
+   Teraz: zdjęcie na pełny ekran + gradient od lewej (tekst czytelny NIE przez wycięty panel,
+   tylko przez policzony overlay), gigant-telefon, dowód w pierwszym ekranie.
+   Zdjęcie zostaje PIERWSZYM dzieckiem sekcji (blur-guard + mobilny fallback). STATYCZNE, bez Ken Burns.
+   Poprzednia wersja: fachowcy.css.bak-20260727-201952-przed-heroA === */
+.hero-fach{position:relative;isolation:isolate;display:flex;align-items:center;
+  min-height:clamp(560px,92vh,900px);min-height:clamp(560px,92svh,900px)}
+.hf-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;
+  background:var(--dark);z-index:-2}                          /* EAGER, bez animacji (zero janku) */
+/* Gradient trzyma ciemno DO ~62% szerokości, bo dotąd sięga najdłuższa linia tekstu (.hf-inner 46rem).
+   Wcześniejsza wersja jaśniała już od 34% i końcówki linii lądowały na jasnym tle. */
+/* 08.08.2026 (lekcja 2026-08-08-010, K.: „czemu hero jest takie ciemne?"): zasłona rozjaśniona.
+   Poprzednio 0.95→0.26 przykrywało CAŁY kadr i zdjęcie było ledwo widoczne — a lekcja 2026-08-06-004
+   mówi wprost: „nigdy pełne przyciemnienie zdjęcia, zabija kadr". Teraz ciemno tylko POD TEKSTEM
+   (lewa część, gdzie stoi .hf-inner), prawa strona prawie odsłonięta. Czytelność napisów dokłada
+   text-shadow niżej — cień zamiast koca na całym zdjęciu. */
+.hero-fach::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(102deg,rgba(14,17,21,.86) 0%,rgba(14,17,21,.78) 30%,rgba(14,17,21,.52) 55%,rgba(14,17,21,.2) 78%,rgba(14,17,21,.06) 100%)}
+/* Cień pod napisami hero — pozwala trzymać zasłonę lekką, a tekst nadal czytelny na jaśniejszym kadrze. */
+.hf-kicker,.hf-title,.hf-lead,.hf-phone,.hf-trust{text-shadow:0 1px 2px rgba(0,0,0,.55),0 2px 12px rgba(0,0,0,.35)}
+.hf-panel{width:min(92%,1180px);margin-inline:auto;color:#fff;   /* ta sama miara co .wrap w base.css */
+  padding:clamp(6.5rem,13vh,9rem) 0 clamp(2.6rem,6vh,3.6rem)}
+.hf-inner{max-width:46rem}
+/* Akcent SKÓRKI rozjaśniony do czytelności na ciemnym tle. NIE hardkodować bursztynu:
+   każda skórka ma swój akcent (elektryk=niebieski, dach=czerwony...), a stały kolor rozjeżdżał
+   się z przyciskami. Pierwsza deklaracja = fallback dla przeglądarek bez color-mix.
+   Dwa poziomy, bo WCAG stawia różne progi: --accent-lit dla MAŁEGO tekstu (kicker, próg 4.5:1;
+   62% daje 7.5 na tle hero), --accent-strong dla DUŻEGO (akcent w H1, próg 3:1; 74% daje 6.1
+   i jest wyraźnie widoczny - przy 62% ginął i wyglądał po prostu na biały). Policzone, nie na oko. */
+.hero-fach{--accent-lit:rgba(255,255,255,.92);--accent-strong:rgba(255,255,255,.96)}
+@supports (color:color-mix(in srgb,red,#fff)){
+  .hero-fach{--accent-lit:color-mix(in srgb,var(--accent) 62%,#fff);
+             --accent-strong:color-mix(in srgb,var(--accent) 74%,#fff)}
+}
+.hf-kicker{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.2em;
+  font-size:clamp(.74rem,1.4vw,.88rem);color:var(--accent-lit);display:flex;align-items:center;gap:.8rem}
+.hf-kicker::before{content:"";width:34px;height:2px;background:var(--accent-lit);flex:none}
+.hf-title{color:#fff;font-family:var(--font-display);font-weight:800;line-height:1.02;letter-spacing:-.022em;
+  font-size:clamp(2.3rem,1.6rem + 3.2vw,4.3rem);margin:var(--space-4) 0 var(--space-4);text-wrap:balance}
+.hf-title em{font-style:normal;color:var(--accent-strong)}        /* druga część H1 = akcent skórki, rozjaśniony */
+.hf-lead{color:rgba(255,255,255,.86);font-size:clamp(1rem,.96rem + .3vw,1.18rem);line-height:1.6;max-width:38rem}
+.hf-phone{display:inline-flex;flex-direction:column;gap:.2rem;margin:var(--space-6) 0 var(--space-5);width:fit-content}
+.hf-phone-lab{font-size:.74rem;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,255,.62);font-weight:600}
+.hf-phone-num{font-family:var(--font-display);font-weight:800;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;
+  font-size:clamp(2rem,1.5rem + 2.4vw,3.05rem);line-height:1;display:inline-flex;align-items:center}
+.hf-phone-num .ico-tel{width:.7em;height:.7em;color:var(--accent);margin-right:.35em}   /* ikona bursztyn, cyfry białe */
+.hf-phone:hover .hf-phone-num{color:var(--accent-lit)}
+.hf-actions{display:flex;flex-wrap:wrap;gap:var(--space-3)}
+.hf-ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.hf-trust{margin-top:var(--space-6);padding-top:var(--space-4);border-top:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.9);font-weight:600;font-size:var(--text-sm);letter-spacing:.01em;max-width:38rem}
+@media(max-width:820px){
+  .hero-fach{min-height:clamp(520px,88svh,760px)}
+  /* 08.08.2026: na telefonie było .72→.95, czyli zdjęcia praktycznie nie było widać. Teraz góra kadru
+     zostaje odsłonięta, ciemnieje dopiero pod tekstem (tekst na telefonie stoi na dole). */
+  .hero-fach::after{background:linear-gradient(178deg,rgba(14,17,21,.28) 0%,rgba(14,17,21,.6) 55%,rgba(14,17,21,.86) 100%)}
+  .hf-panel{padding-top:clamp(5.5rem,16vh,7rem)}
+  .hf-lead{font-size:1rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-fach *{animation:none!important}}
+
+/* === PROMISE BAR: zawsze-obecna sygnatura usługowa (anty recon-collapse) === */
+.fach-promise{background:var(--paper-2);border-bottom:var(--hairline);padding-block:0}
+.fach-promise .wrap{padding-block:var(--space-4)}
+.fp-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(.6rem,2.4vw,2rem)}
+.fp-row li{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.08em;
+  font-size:clamp(.72rem,1.3vw,.85rem);color:var(--ink-soft);display:flex;align-items:center}
+.fp-row li:not(:last-child)::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:clamp(.6rem,2.4vw,2rem)}
+
+/* === TRUST BAR (gated): jasne pasmo, cyfry INK (NIE bursztyn=2.0 FAIL), bursztyn jako kreska pod liczbą === */
+.trust-bar{background:var(--paper);border-bottom:var(--hairline)}
+.trust-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(1rem,3vw,2.6rem);padding-block:var(--space-7)}
+.tb-stats{display:flex;flex-wrap:wrap;gap:clamp(1rem,3vw,2.6rem)}
+.tb-stat{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:var(--space-2);border-bottom:3px solid var(--accent)}
+.tb-num{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,3vw,2.8rem);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.tb-lab{font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:.3rem}
+.tb-google{font-weight:700;color:var(--ink);font-size:var(--text-base);background:var(--paper-2);border:var(--hairline);border-radius:999px;padding:.5rem 1.1rem;font-variant-numeric:tabular-nums}
+.tb-seal{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.85rem;
+  color:var(--ink);border:1px solid var(--accent);border-radius:var(--r-sm);padding:.5rem 1rem}
+
+/* === LISTA USŁUG (zamiast bram-nastrojowych): konkret "co + zakres + wycena" === */
+.fach-uslugi .fu-list{list-style:none;margin:var(--space-8) 0 0;padding:0;display:flex;flex-direction:column}
+.fu-row{display:grid;grid-template-columns:minmax(11rem,1fr) 2fr auto;gap:clamp(1rem,3vw,2.5rem);align-items:center;
+  padding-block:var(--space-5);border-top:1px solid var(--line)}
+.fu-row:last-child{border-bottom:1px solid var(--line)}
+.fu-name{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--ink)}
+.fu-desc{color:var(--muted);font-size:var(--text-sm);line-height:1.55}
+.fu-cta{font-weight:700;font-size:var(--text-sm);color:var(--accent-text);white-space:nowrap}
+.fu-cta .arr{display:inline-block;transition:transform .1s ease-out}
+
+/* HOVER WIERSZA USŁUGI (K. 09.08: „żeby więcej się działo, ale nie do przesady").
+   Cały wiersz jest linkiem, więc reaguje CAŁY: ledwo widoczne rozjaśnienie tła, nazwa
+   przesuwa się o włos w stronę czytania, kreska akcentu wjeżdża z lewej, strzałka rusza.
+   Zero cieni i ramek - premium to spokojny ruch, nie podświetlony kafel. */
+/* reakcja NATYCHMIASTOWA (K. 09.08: „mniejsze opóźnienie") - kursor jest na wierszu,
+   więc podświetlenie ma nadążać za palcem; powolne tempo zostaje dla ZDJĘĆ, nie dla UI */
+/* Podświetlenie zapala się NATYCHMIAST (0s) i gaśnie łagodnie (.22s) - klasyczny chwyt
+   z dobrych interfejsów: reakcja ma wyprzedzać oko, a znikanie nie może mrugać.
+   Szybciej już się nie da - to jest zero. */
+.fu-row{position:relative;transition:background .22s ease-out}
+.fu-row::before{content:"";position:absolute;left:0;top:-1px;bottom:0;width:3px;
+  background:var(--accent);transform:scaleY(0);transform-origin:top;
+  transition:transform .09s ease-out}
+.fu-row .fu-name{transition:transform .1s ease-out,color .1s ease-out}
+@media(hover:hover){
+  .fu-row:hover{background:color-mix(in srgb,var(--accent) 11%,transparent);transition-duration:0s}
+  .fu-row:hover::before{transform:scaleY(1)}
+  .fu-row:hover .fu-name{transform:translateX(.42rem)}
+  .fu-row:hover .fu-cta{color:var(--accent-text)}
+  .fu-row:hover .fu-cta .arr{transform:translateX(.3rem)}
+}
+.fu-row:focus-within{background:color-mix(in srgb,var(--accent) 11%,transparent)}
+.fu-row:focus-within::before{transform:scaleY(1)}
+@media(max-width:760px){.fu-row{grid-template-columns:1fr;gap:var(--space-2)}.fu-cta{justify-self:start}}
+
+/* === OPINIE (gated): realne cytaty z reconu === */
 .opinie-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:var(--space-6);margin-top:var(--space-8)}
 .op-card{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-3)}
 .op-star{color:var(--accent-d);letter-spacing:.1em;font-size:.95rem}
 .op-card blockquote{margin:0;color:var(--ink-soft);font-size:var(--text-base);line-height:1.6}
 .op-autor{font-family:var(--font-display);font-weight:700;color:var(--ink);font-size:.95rem}
+
+/* === SUWAK PRZED/PO (kopia z auto.css - CSS nie dziedziczy się między rodzinami; krytyka 5b) === */
+.auto-ba .ba-slider{position:relative;--ba-pos:50%;max-width:62rem;margin:var(--space-8) auto 0;aspect-ratio:16/9;
+  overflow:hidden;border-radius:var(--r-sm);border:1px solid var(--line);touch-action:none;user-select:none;cursor:ew-resize}
+.ba-slider img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-before-wrap{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--ba-pos)) 0 0)}
+.ba-lab{position:absolute;top:var(--space-4);z-index:3;font-family:var(--font-display);text-transform:uppercase;
+  letter-spacing:.1em;font-size:.7rem;color:#fff;background:rgba(10,12,15,.6);padding:.3rem .6rem;border-radius:2px}
+.ba-lab-l{left:var(--space-4)}
+.ba-lab-r{right:var(--space-4)}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--ba-pos);width:2px;background:var(--accent);transform:translateX(-1px);z-index:4;pointer-events:none}
+.ba-handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;
+  background:var(--accent);box-shadow:0 2px 12px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.ba-handle span::before,.ba-handle span::after{content:"";position:absolute;width:0;height:0;border-block:5px solid transparent}
+.ba-handle span::before{left:9px;border-right:6px solid #14171c}
+.ba-handle span::after{right:9px;border-left:6px solid #14171c}
+.ba-podpis{text-align:center;color:var(--muted);font-size:var(--text-sm);margin-top:var(--space-5)}
+
+/* ============================================================
+   SEKCJA OBJAWÓW "Co się dzieje?" (audyt 09.08 TOP#31, klepnięta przez K.).
+   Kafle-objawy pod paskiem obietnic; GATED na pack["objawy"].
+   ZERO wypełnień kolorem - akcent tylko jako kreska i strzałka.
+   Dół 0: odstęp do pasa zdjęć robi padding kolejnej sekcji.
+   ============================================================ */
+.objawy{padding-block:clamp(48px,6vw,80px) 0}
+.objawy .obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+.obj-tile{display:flex;flex-direction:column;gap:var(--space-4);
+  min-height:6.6rem;padding:var(--space-5);
+  background:#fff;border:1px solid var(--line);border-radius:var(--r-md);
+  color:var(--ink);text-decoration:none;
+  transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.obj-tile::before{content:"";width:22px;height:1px;background:var(--accent);flex:none;
+  transition:width var(--dur) var(--ease)}
+.ot-row{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4)}
+.ot-name{font-family:var(--font-display);font-weight:700;font-size:1.08rem;line-height:1.25;
+  letter-spacing:-.01em;text-wrap:balance}
+.ot-arr{flex:none;color:var(--accent-text);font-size:1.05rem;line-height:1.25;
+  transition:transform var(--dur) var(--ease)}
+.obj-tile:hover{border-color:var(--accent);box-shadow:var(--sh-sm);transform:translateY(-2px)}
+.obj-tile:hover::before{width:100%}   /* K. 09.08: kreska ma przejechać cały kafel, nie drgnąć */
+.obj-tile:hover .ot-arr{transform:translateX(4px)}
+.obj-tile:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:900px){
+  .objawy .obj-grid{grid-template-columns:repeat(2,1fr)}
+  .obj-tile{min-height:6.4rem}
+}
+
+/* === NAV NOBU (silnik): fachowcy === */
+.nav{position:fixed;left:0;right:0;backdrop-filter:none;border-bottom:1px solid transparent;z-index:100;transition:transform .35s var(--ease),background .35s ease,box-shadow .35s ease}
+.nav.nav-hidden{transform:translateY(-100%)}
+.nav.is-stuck{background:transparent;box-shadow:none;border-bottom-color:transparent}
+.nav.is-stuck .nav-inner{height:64px}
+.nav .brand{flex-direction:row;align-items:baseline;gap:.6rem;line-height:1}
+.nav .brand .name{font-family:var(--font-display);font-weight:600;font-size:1.5rem;text-transform:uppercase;letter-spacing:.14em}
+.nav .brand .sub{margin-top:0;padding-left:.65rem;border-left:1px solid currentColor;font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+.nav .nav-links a{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding-block:6px}
+.nav .nav-links a::after{height:1px}
+.nav .nav-links a.btn-accent{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;padding:.5rem 1.1rem;border-radius:4px;box-shadow:none}
+.nav .nav-links a.btn-accent{background:var(--accent);border:1px solid var(--accent);color:#14171c}
+.nav .nav-links a.btn-accent:hover{background:var(--accent);border-color:var(--accent);color:#14171c;filter:brightness(1.07)}
+.nav{background:transparent}
+.nav::after{content:"";position:absolute;left:0;right:0;top:0;height:150px;z-index:-1;pointer-events:none;transition:opacity .35s ease;background:linear-gradient(180deg,rgba(8,6,4,.55) 0%,rgba(8,6,4,0) 100%)}
+.nav.nav-solid::after{opacity:0}
+.nav .brand .name{color:#f5f1ea}
+.nav .brand .sub{color:rgba(245,241,234,.82)}
+.nav .nav-links a:not(.btn-accent){color:rgba(245,241,234,.9)}
+.nav .nav-links a:not(.btn-accent):hover,.nav .nav-links a.active:not(.btn-accent){color:#fff}
+.nav .nav-links a:not(.btn-accent)::after{background:#fff}
+.nav .nav-toggle span{background:#f5f1ea}
+.nav.nav-solid{background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:saturate(140%) blur(10px);border-bottom:var(--hairline)}
+.nav.nav-solid .brand .name{color:var(--ink)}
+.nav.nav-solid .brand .sub{color:var(--accent-d)}
+.nav.nav-solid .nav-links a:not(.btn-accent){color:var(--ink-soft)}
+.nav.nav-solid .nav-links a:not(.btn-accent):hover,.nav.nav-solid .nav-links a.active:not(.btn-accent){color:var(--ink)}
+.nav.nav-solid .nav-links a:not(.btn-accent)::after{background:var(--accent-d)}
+.nav.nav-solid .nav-toggle span{background:var(--ink)}
+.nav.nav-solid.nav-hidden{background:transparent;box-shadow:none;border-bottom-color:transparent}
+@media(min-width:681px){
+.nav .nav-inner{position:relative;height:64px}
+.nav .nav-links{flex:1;justify-content:center;gap:clamp(1rem,2.2vw,1.9rem);padding-right:15.5rem}
+.nav .nav-links a.btn-accent{position:absolute;right:0;top:50%;transform:translateY(-50%);--klocek-stoi:translateY(-50%);margin:0}
+.nav:not(.nav-solid) .nav-links a.btn-accent{background:transparent;border-color:rgba(245,241,234,.55);color:#f5f1ea}
+.nav:not(.nav-solid) .nav-links a.btn-accent:hover{background:var(--accent);border-color:var(--accent);color:#14171c;transform:translateY(-50%)}
+}
+@media(max-width:680px){
+.nav .nav-links:not(.open){transform:translateY(-160%);visibility:hidden}
+.nav .nav-links.open{visibility:visible}
+.nav .brand .name{font-size:1.12rem;letter-spacing:.1em;line-height:1.15}
+.nav .brand .sub{display:none}
+.nav .brand{min-width:0;overflow:hidden;padding-right:.6rem}
+.nav .nav-links{background:var(--paper)}
+.nav .nav-links a:not(.btn-accent){color:var(--ink-soft)}
+.nav .nav-links a:not(.btn-accent):hover,.nav .nav-links a.active:not(.btn-accent){color:var(--ink)}
+}
+@media(max-width:430px){
+.nav .brand .name{font-size:.95rem;letter-spacing:.06em}
+}
 
 /* === WARSTWA PREMIUM (silnik, 08.08.2026) === */
 /* ============================================================
@@ -1657,11 +1839,165 @@ footer{view-transition-name:mt-foot}
 }
 
 
-/* === auto-paleta z marki klienta (źródło: logo) === */
-:root{--accent:#876E3C;--accent-d:#725A28;--accent-soft:rgba(135,110,60,0.10);--paper:#FBFAF8;--paper-2:#F2F0EC;--paper-3:#E8E6E1;--ink:#23201B;--ink-soft:#4A4741;--muted:#7E7B76;--line:rgba(35,32,27,.12);}
-.btn-accent{color:#fff}
-.nav .nav-links a.btn-accent{color:#fff}
-.btn-accent[data-accent-d],.cta-d .btn-accent{color:#fff}
+/* === paleta z logo klienta: czarny napis, biało-szary marmur, złote żyłki === */
+:root{--accent:#C4A052;--accent-d:#6B4F0F;--accent-soft:rgba(196,160,82,.16);--paper:#F8F7F4;--paper-2:#EFEEEA;--paper-3:#E4E3DE;--ink:#151515;--ink-soft:#3B3A38;--muted:#5F5D59;--line:rgba(21,21,21,.14);}
+.btn-accent{color:#151515}
+.nav .nav-links a.btn-accent{color:#151515}
+.btn-accent[data-accent-d],.cta-d .btn-accent{color:#151515}
 
-/* === szary tekst dociągnięty do czytelności (WCAG 4.5 na wszystkich tłach) === */
-:root{--muted:#686662;}
+/* ============================================================
+   SKÓRKA „MARMUR" (Szymon 27.11.2026: demo na wzór abcremontu, kolory z logo,
+   tło z logo jako motyw przewodni). Układ 1:1 jak wzór: tekst z lewej, zdjęcie
+   z prawej cięte ukośnymi pasami, przyciski-pigułki, szeryf wersalikami.
+   Kolory: czerń napisu, biel i szarość marmuru, złoto żyłek.
+   Blok MUSI zostać ostatni - wygrywa nad resztą.
+   ============================================================ */
+:root{
+  --paper:#F8F7F4;--paper-2:#EFEEEA;--paper-3:#E4E3DE;
+  --ink:#151515;--ink-soft:#3B3A38;--muted:#5F5D59;--line:rgba(21,21,21,.14);
+  --accent:#C4A052;--accent-d:#6B4F0F;--accent-soft:rgba(196,160,82,.16);--accent-text:#6B4F0F;
+  --dark:#121212;
+  --marmur:url(../img/marmur.jpg);
+  --font-display:'Fraunces','Georgia',serif;
+  --font-body:'Satoshi','Helvetica Neue',Arial,sans-serif;
+  --r-sm:14px;--r-md:18px;--r-lg:24px;
+}
+body{background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;font-variation-settings:"opsz" 144,"SOFT" 0;letter-spacing:-.005em}
+h1,h2{text-transform:uppercase;line-height:1.02}
+h3{letter-spacing:0}
+.eyebrow,.cta .eyebrow{color:var(--accent-d);font-family:var(--font-body);font-weight:500;letter-spacing:.12em}
+.eyebrow::before{background:var(--accent)}
+
+/* przyciski = pigułki jak u wzorca */
+.btn{border-radius:999px;font-weight:500;letter-spacing:.01em}
+.btn-accent,.btn-accent[data-accent-d]{background:transparent;color:var(--ink);border:1px solid var(--accent);box-shadow:none}
+.btn-accent:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn-ghost{border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+.cta .btn-light{background:transparent;color:#fff;border:1px solid var(--accent);box-shadow:none}
+.cta .btn-light:hover{background:var(--accent);color:var(--ink)}
+
+/* pasek: zawsze jasny, logo z lewej, menu w białej pigułce na środku, telefon z prawej */
+.nav,.nav.is-stuck,.nav.nav-solid{background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid transparent;box-shadow:none}
+.nav.nav-solid{border-bottom-color:var(--line)}
+.nav::after{display:none}
+.nav .nav-links a:not(.btn-accent),.nav.nav-solid .nav-links a:not(.btn-accent){color:var(--ink-soft);text-transform:none;letter-spacing:.01em;font-size:.95rem;font-weight:500}
+.nav .nav-links a:not(.btn-accent):hover,.nav .nav-links a.active:not(.btn-accent){color:var(--ink)}
+.nav .nav-links a:not(.btn-accent)::after{background:var(--accent)}
+.nav .nav-toggle span{background:var(--ink)}
+.nav .nav-links a.btn-accent,.nav:not(.nav-solid) .nav-links a.btn-accent{background:transparent;border:0;color:var(--ink);font-family:var(--font-display);font-size:1.15rem;font-weight:600;text-transform:none;letter-spacing:0;padding:.4rem 0;border-radius:0}
+.nav .nav-links a.btn-accent:hover,.nav:not(.nav-solid) .nav-links a.btn-accent:hover{background:transparent;color:var(--accent-d);filter:none}
+@media(min-width:681px){
+  .nav .nav-links{gap:0;flex:0 1 auto;margin-inline:auto;background:#fff;border-radius:999px;padding:.35rem .5rem;box-shadow:0 1px 2px rgba(21,21,21,.05),0 8px 24px -14px rgba(21,21,21,.25)}
+  .nav .nav-links a:not(.btn-accent){padding:.45rem 1.05rem;border-radius:999px}
+  .nav .nav-links a:not(.btn-accent)::after{display:none}
+  .nav .nav-links a:not(.btn-accent):hover,.nav .nav-links a.active:not(.btn-accent){background:var(--paper-2)}
+  .nav .nav-inner{height:88px}
+}
+@media(max-width:680px){
+  .nav .nav-links{background:var(--paper)}
+  .nav .nav-links a.btn-accent{position:static;transform:none;border:1px solid var(--accent);border-radius:999px;padding:.7rem 1rem;font-family:var(--font-body);font-size:1rem}
+}
+/* logo = sam czarny napis z awatara firmy, bez tła - leży na marmurze strony */
+.brand-logo{height:70px;max-width:260px}
+.nav.is-stuck .brand-logo{height:58px}
+@media(max-width:680px){.brand-logo,.nav.is-stuck .brand-logo{height:50px;max-width:200px}}
+
+/* HERO: tekst na marmurze z lewej, zdjęcie z prawej przecięte ukośnymi pasami marmuru */
+.hero-kw{position:relative;isolation:isolate;overflow:hidden;background:var(--paper) var(--marmur) center/cover no-repeat;min-height:min(100svh,900px);display:flex;align-items:center;padding-block:clamp(7rem,14vh,9rem) clamp(3rem,8vh,5rem)}
+.hero-kw .wrap{position:relative;z-index:2}
+.kw-copy{max-width:min(36rem,48%)}
+.kw-kicker{display:block;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-d);margin-bottom:1.1rem}
+.kw-title{font-size:min(clamp(2.5rem,1.3rem + 3.3vw,4.4rem),9svh);line-height:.98;margin-bottom:1.4rem}
+.kw-lead{font-size:clamp(1.05rem,1rem + .25vw,1.22rem);line-height:1.6;color:var(--ink-soft);max-width:34rem}
+.kw-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.4rem;margin-top:2rem}
+.kw-actions .btn{padding:.95rem 1.8rem;font-size:1.02rem}
+.kw-actions .btn-accent{background:rgba(255,255,255,.55)}
+.kw-actions .btn-accent:hover{background:var(--ink)}
+.kw-tel{font-family:var(--font-display);font-weight:600;font-size:1.35rem;color:var(--ink);white-space:nowrap;border-bottom:1px solid var(--accent);padding-bottom:2px}
+.kw-tel:hover{color:var(--accent-d)}
+.kw-trust{margin-top:2.2rem;font-size:.92rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.kw-art{position:absolute;top:0;bottom:0;right:0;width:52%;z-index:1;
+  clip-path:polygon(34% 6%,100% 6%,100% 100%,16% 100%,0 64%)}
+.kw-art img{width:100%;height:100%;object-fit:cover;display:block}
+.kw-bar{position:absolute;top:-20%;height:140%;width:clamp(26px,3.4vw,52px);background:var(--paper) var(--marmur) 62% 40%/1500px auto;z-index:2;pointer-events:none;
+  box-shadow:1px 0 0 rgba(196,160,82,.75),-1px 0 0 rgba(196,160,82,.75)}
+.kw-bar1{left:44%;transform:rotate(-34deg)}
+.kw-bar2{left:60%;transform:rotate(34deg)}
+@media(max-width:900px){
+  .hero-kw{flex-direction:column;align-items:stretch;min-height:0;padding-top:6.5rem}
+  .kw-copy{max-width:none}
+  .kw-art{position:relative;width:100%;height:clamp(260px,52vw,420px);margin-top:2.5rem;order:2;
+    clip-path:polygon(0 18%,30% 0,100% 0,100% 100%,0 100%)}
+  .kw-bar1{left:38%}.kw-bar2{left:62%}
+}
+
+/* „Co robimy": wstęp + duże karty z podpisem pod zdjęciem */
+.kw-what .kw-what-top{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2rem,5vw,5rem);align-items:end;margin-bottom:clamp(2rem,4vw,3.5rem)}
+.kw-what .kw-what-top .head{margin-bottom:0}
+.kw-what .kw-what-top p{color:var(--ink-soft);font-size:var(--text-lg);line-height:1.6}
+.kw-what .gateway{aspect-ratio:4/5;border-radius:var(--r-md)}
+.kw-what .gateway::after{background:linear-gradient(180deg,transparent 50%,rgba(15,15,15,.74))}
+.kw-what .gateway .g-ttl{font-family:var(--font-display);text-transform:uppercase;font-weight:600;font-size:1.6rem;letter-spacing:0}
+.kw-what .gateway .g-ttl small{text-transform:none;font-family:var(--font-body)}
+@media(max-width:800px){.kw-what .kw-what-top{grid-template-columns:1fr}}
+
+/* MOTYW PRZEWODNI: marmur z logo jako tło sekcji (pod lekkim welonem, żeby tekst był czytelny) */
+.fach-uslugi{background:var(--paper-2);background-image:linear-gradient(rgba(248,247,244,.62),rgba(248,247,244,.62)),var(--marmur);background-size:cover;background-position:right center}
+.opinie{background:var(--paper-2);background-image:linear-gradient(rgba(248,247,244,.42),rgba(248,247,244,.42)),var(--marmur);background-size:cover;background-position:left 70%}
+/* zdjęcia klienta są kwadratowe i pionowe - wyższe rzędy galerii, żeby kadr nie ciął realizacji */
+.gallery{grid-auto-rows:clamp(220px,22vw,320px)}
+.gallery-masonry .m-tile{border-radius:var(--r-md)}
+.fu-name{font-family:var(--font-display);text-transform:uppercase;font-weight:600}
+.fu-cta{color:var(--accent-d)}
+.tile,.tile img,.svc-row-art,.svc-row-art img,.op-card,.faq-item{border-radius:var(--r-md)}
+.op-card{background:rgba(255,255,255,.9);box-shadow:none;border:1px solid var(--line)}
+.op-card blockquote{font-family:var(--font-display);font-size:1.18rem;line-height:1.5;font-weight:400}
+.op-star,.op-star .ico-star{color:var(--accent)}
+.pno{color:var(--accent-d)}
+.obszar-list li.is-home{background:var(--ink);border-color:var(--ink);color:#fff}
+.obszar-list li:hover{border-color:var(--accent);color:var(--accent-d)}
+.obszar-list li.is-home:hover{color:#fff}
+
+/* nagłówki podstron w tym samym języku co hero: marmur + zdjęcie cięte ukośnie */
+.pagehead{background:var(--paper) var(--marmur) center/cover no-repeat;min-height:clamp(380px,52svh,560px);align-items:center;border-bottom:0}
+.pagehead::after{display:none}
+.pagehead img{left:auto;right:0;width:52%;clip-path:polygon(30% 0,100% 0,100% 100%,12% 100%,0 60%)}
+.pagehead .wrap{color:var(--ink);padding-block:clamp(7rem,14vh,8.5rem) 3rem}
+.pagehead h1{color:var(--ink);text-shadow:none;max-width:min(12ch,45%)}
+.pagehead .eyebrow{color:var(--accent-d)}
+.pagehead .eyebrow::before{background:var(--accent)}
+.pagehead p{color:var(--ink-soft);text-shadow:none;max-width:min(34ch,44%)}
+@media(max-width:800px){
+  .pagehead{flex-direction:column;align-items:stretch;min-height:0}
+  .pagehead img{position:relative;width:100%;height:240px;order:2;clip-path:polygon(0 20%,30% 0,100% 0,100% 100%,0 100%)}
+  .pagehead .wrap{padding-bottom:1.5rem}
+  .pagehead h1,.pagehead p{max-width:none}
+}
+
+/* ciemny blok z dużym numerem, jak u wzorca: czerń napisu z logo + złota żyłka */
+.cta,footer{background:var(--dark)}
+.cta{border-top:1px solid rgba(196,160,82,.8)}
+.cta::before{display:none}
+.cta h2{font-size:clamp(2.2rem,1.4rem + 3vw,4rem)}
+.cta .eyebrow{color:var(--accent)}
+.kw-bigtel{display:inline-block;font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,1.2rem + 3vw,3.6rem);color:#fff;margin-top:1.2rem;white-space:nowrap}
+.kw-bigtel:hover{color:var(--accent)}
+footer .name{font-family:var(--font-display);text-transform:uppercase;font-weight:600}
+footer h4{color:var(--accent)}
+.sticky-call .sc-call,.sticky-call .sc-quote{border-radius:999px}
+.sticky-call .sc-call{color:#151515}
+/* pigułka menu bez rezerwy JS pod telefon; węższe ekrany - ciaśniej */
+@media(min-width:681px){.nav .nav-links{padding-right:.5rem!important}}
+@media(min-width:681px) and (max-width:1060px){
+  .nav .nav-links{margin-inline:auto 13rem}
+  .nav .nav-links a:not(.btn-accent){padding:.45rem .7rem}
+}
+@media(max-width:900px){.kw-art{width:100%}}
+
+/* --- poprawki po bramkach: kontrast napisów na marmurze i podpisów zdjęć --- */
+.hero-kw,.pagehead{background-image:linear-gradient(rgba(248,247,244,.4),rgba(248,247,244,.4)),var(--marmur);background-size:auto,cover;background-position:center,center;background-repeat:no-repeat}
+.gallery-masonry .m-tile .cap{padding-top:2.8rem;background:linear-gradient(0deg,rgba(8,8,8,.88) 0%,rgba(8,8,8,.7) 55%,rgba(8,8,8,0) 100%);text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.gallery-masonry .m-tile .cap small{opacity:.95}
+.tile .cap{text-shadow:0 1px 6px rgba(0,0,0,.65)}
